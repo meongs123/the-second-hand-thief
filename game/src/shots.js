@@ -58,7 +58,10 @@ export function applyShot(state, shot) {
       y: LAYOUT.panelR.y + p.y * LAYOUT.panelR.h,
       inside: true,
     };
-    state.message = { text: 'PHASE-ONLY CAUGHT +780 · 3/9 — TWO MORE EXIST ONLY NOW', color: '#ffd34d', until: 999 };
+    // Sim-true: of the 2 phase-only differences alive at 7.2s one is the catch
+    // above, exactly 1 more exists now (the third appears at 9.5s).
+    state.message = { text: 'PHASE-ONLY CAUGHT +780 · 1 MORE EXISTS NOW', color: '#ffd34d', until: 999 };
+    state.floaters = [{ side: 'R', x: p.x + 0.15, y: p.y - 0.14, text: '+780', at: state.clock, color: '#ffd34d' }];
   } else if (shot === 2) {
     // Scene 1 cleared off-camera (9), puppet theatre at 5/9: campaign 14/108.
     state.cleared[0] = true;

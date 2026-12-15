@@ -31,7 +31,7 @@ Run `node tools/verify.mjs` to check every number above against the code.
   second holds; opposing ghost-trail arrows betray orbit differences.
 - **`F` freeze** — stops the phase while energy lasts (it drains, then
   refills). **`H` hint** — lights the quadrant hiding a difference, −150.
-  **`L` twin loupe** — magnifies both pictures at the same spot, in sync.
+  **`L` twin loupe** — corner insets magnify both pictures at the same spot, in sync.
 - Wrong clicks cost **−3s**. Chained finds build a combo up to **x5**;
   catching a phase difference in its last second pays **+100**.
 - `C` codex (all 12 scenes + mutation catalogue) · `1`–`9`, `0`, `-`, `=`
@@ -67,7 +67,7 @@ edges; the twin loupe re-blits a magnified region of each panel.
 Screenshots are real renders of the game staged with `?shot=1..4&seed=20`
 (see `shots.json`): 1 decision (orrery, 3/9, frozen at 07.2s), 2 consequence
 (puppet theatre, hint quadrant lit), 3 scale (codex grid of all 12 scenes),
-4 payoff (campaign audit over the living cloud dock).
+4 payoff (slim campaign audit card, final score and per-mutation ledger).
 
 ## License
 

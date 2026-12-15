@@ -87,9 +87,9 @@ canvas.addEventListener('pointerdown', (event) => {
   state.mouse = { x: p.x, y: p.y, inside: true };
   if (shot) return; // staging frames are inert
   if (state.screen === 'codex') {
-    const gx = 24; const gy = 170; const cw = 196; const ch = 128; const gap = 12;
+    const gx = 24; const gy = 150; const cw = 196; const ch = 148; const gap = 12;
     for (let i = 0; i < 12; i++) {
-      const rect = { x: gx + (i % 4) * (cw + gap), y: gy + Math.floor(i / 4) * (ch + 34), w: cw, h: ch };
+      const rect = { x: gx + (i % 4) * (cw + gap), y: gy + Math.floor(i / 4) * (ch + 30), w: cw, h: ch };
       if (inRect(p, rect)) { goScene(i); return; }
     }
     return;

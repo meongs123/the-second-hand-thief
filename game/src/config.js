@@ -13,27 +13,28 @@ export const FREEZE_DRAIN = 16;        // freeze energy per second while frozen
 export const FREEZE_REGEN = 7;         // freeze energy per second while thawed
 
 // Fixed layout (1280x720 stage). Panels are the game; HUD frames them, never covers them.
+// V3 forensic resize: banner+strip 90->64, plan+legend 104->56, controls row gone,
+// so the twin world panels grow 616x392 (52% of frame) -> 616x536 (72% of frame).
 export const LAYOUT = {
-  banner: { x: 0, y: 0, w: W, h: 56 },
-  strip: { x: 0, y: 56, w: W, h: 34 },
-  panelL: { x: 16, y: 98, w: 616, h: 392 },
-  panelR: { x: 648, y: 98, w: 616, h: 392 },
-  scrub: { x: 16, y: 506, w: 872, h: 52 },
-  plan: { x: 16, y: 570, w: 616, h: 104 },
-  legend: { x: 648, y: 570, w: 616, h: 104 },
-  controls: { x: 16, y: 682, w: 1248, h: 30 },
+  banner: { x: 0, y: 0, w: W, h: 36 },
+  strip: { x: 0, y: 36, w: W, h: 28 },
+  panelL: { x: 16, y: 68, w: 616, h: 536 },
+  panelR: { x: 648, y: 68, w: 616, h: 536 },
+  scrub: { x: 16, y: 608, w: 872, h: 44 },
+  plan: { x: 16, y: 656, w: 616, h: 56 },
+  legend: { x: 648, y: 656, w: 616, h: 56 },
 };
 
 // Buttons beside the scrubber; render.js draws them, main.js hit-tests the same rects.
 export const BUTTONS = [
-  { id: 'freeze', label: 'FREEZE', key: 'F', x: 904, y: 506, w: 112, h: 52 },
-  { id: 'hint', label: 'HINT -150', key: 'H', x: 1024, y: 506, w: 112, h: 52 },
-  { id: 'loupe', label: 'LOUPE', key: 'L', x: 1144, y: 506, w: 120, h: 52 },
+  { id: 'freeze', label: 'FREEZE', key: 'F', x: 904, y: 608, w: 112, h: 44 },
+  { id: 'hint', label: 'HINT -150', key: 'H', x: 1024, y: 608, w: 112, h: 44 },
+  { id: 'loupe', label: 'LOUPE', key: 'L', x: 1144, y: 608, w: 120, h: 44 },
 ];
 
 // Scene chips live in the legend panel's lower row (codex jump, keys 1-9 then 0/-/=).
 export function chipRect(i) {
-  return { x: 664 + i * 49, y: 632, w: 43, h: 30 };
+  return { x: 664 + i * 49, y: 686, w: 43, h: 22 };
 }
 
 // The six ways the thief edits the right-hand picture. `base` is the score before combo.

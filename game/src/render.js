@@ -191,7 +191,7 @@ function backdrop(scene) {
   // backdrop, never a difference), large soft shapes first so density reads as
   // architecture and wallpaper, not as candidate objects. ----
   // Diamond wallpaper in the scene hues, same lightness so it tints without shouting.
-  for (let row = 0; row < 6; row++) {
+  for (let row = 0; row < Math.ceil(ph / 52); row++) {
     for (let col = -1; col < 10; col++) {
       const cx = col * 76 + (row % 2 ? 38 : 0) + 38;
       const cy = row * 52 + 26;
@@ -309,7 +309,7 @@ function backdrop(scene) {
 
   // Vignette to seat the layers.
   const vig = ctx.createRadialGradient(pw / 2, ph / 2, ph * 0.42, pw / 2, ph / 2, pw * 0.72);
-  vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(8,4,18,0.42)');
+  vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(8,4,18,0.32)');
   ctx.fillStyle = vig; ctx.fillRect(0, 0, pw, ph);
 
   backdropCache.set(scene.index, cv);
@@ -780,27 +780,27 @@ function paintThief(ctx, x, y, h, phase) {
   const reach = Math.sin(phase * 0.8) * 0.02;
   // Warm halo so the focal silhouette lifts off any backdrop.
   const halo = ctx.createRadialGradient(0, -0.62, 0.08, 0, -0.62, 0.68);
-  halo.addColorStop(0, 'rgba(255,205,100,0.24)');
+  halo.addColorStop(0, 'rgba(255,205,100,0.42)');
   halo.addColorStop(1, 'rgba(255,205,100,0)');
   circ(ctx, 0, -0.62, 0.68); ctx.fillStyle = halo; ctx.fill();
   // Contact shadow + coat tails.
   ell(ctx, 0.02, 0.02, 0.3, 0.055); ctx.fillStyle = 'rgba(8,4,18,0.5)'; ctx.fill();
   poly(ctx, [[-0.1, -0.52], [-0.34, -0.06], [-0.16, -0.02], [-0.02, -0.34]]);
-  fillStroke(ctx, '#2f1d4d', 0.03);
-  poly(ctx, [[0.02, -0.5], [-0.16, -0.04], [0.02, -0.02], [0.08, -0.32]]);
   fillStroke(ctx, '#4a3178', 0.03);
+  poly(ctx, [[0.02, -0.5], [-0.16, -0.04], [0.02, -0.02], [0.08, -0.32]]);
+  fillStroke(ctx, '#5d4096', 0.03);
   // Bent legs + boots (climbing pose).
   poly(ctx, [[-0.06, -0.5], [0.1, -0.3], [0.16, -0.05], [0.05, -0.03], [-0.03, -0.26], [-0.14, -0.44]]);
-  fillStroke(ctx, '#271842', 0.03);
+  fillStroke(ctx, '#3a2766', 0.03);
   poly(ctx, [[-0.12, -0.48], [-0.3, -0.34], [-0.26, -0.16], [-0.16, -0.18], [-0.14, -0.3], [-0.02, -0.4]]);
-  fillStroke(ctx, '#2f1d4d', 0.03);
+  fillStroke(ctx, '#463073', 0.03);
   poly(ctx, [[0.04, -0.05], [0.24, -0.03], [0.25, 0.02], [0.03, 0.02]]); fillStroke(ctx, '#120a20', 0.025);
   poly(ctx, [[-0.28, -0.18], [-0.1, -0.15], [-0.1, -0.1], [-0.29, -0.12]]); fillStroke(ctx, '#120a20', 0.025);
   // Torso: three-value coat, brass buttons, belt with stolen gears.
   poly(ctx, [[-0.14, -0.88], [0.1, -0.92], [0.14, -0.48], [-0.1, -0.46]]);
-  fillStroke(ctx, '#573a80', 0.032);
+  fillStroke(ctx, '#6d4aa8', 0.032);
   poly(ctx, [[0.02, -0.9], [0.1, -0.92], [0.14, -0.48], [0.05, -0.47]]);
-  ctx.fillStyle = '#6f4da3'; ctx.fill();
+  ctx.fillStyle = '#8a63c9'; ctx.fill();
   for (let i = 0; i < 3; i++) { circ(ctx, 0.0, -0.8 + i * 0.13, 0.024); ctx.fillStyle = GOLD; ctx.fill(); }
   rr(ctx, -0.12, -0.52, 0.27, 0.07, 0.02); fillStroke(ctx, '#17102a', 0.025);
   ctx.save(); ctx.translate(-0.16, -0.42); ctx.scale(0.16, 0.16); gearShape(ctx, 42, 0.4, 8, 82, 56); ctx.restore();
@@ -810,10 +810,10 @@ function paintThief(ctx, x, y, h, phase) {
   ctx.save(); ctx.translate(-0.24, -0.66); ctx.scale(0.2, 0.2); gearShape(ctx, 190, 0.36, 8, 70, 58); ctx.restore();
   // Left arm braced on the ring; right arm stretched to the second hand.
   poly(ctx, [[-0.12, -0.84], [-0.34, -0.6], [-0.28, -0.54], [-0.06, -0.74]]);
-  fillStroke(ctx, '#37235c', 0.03);
+  fillStroke(ctx, '#4f3680', 0.03);
   circ(ctx, -0.32, -0.56, 0.05); fillStroke(ctx, '#ffd9b3', 0.025);
   poly(ctx, [[0.06, -0.9], [0.34 + reach, -1.22], [0.42 + reach, -1.16], [0.14, -0.8]]);
-  fillStroke(ctx, '#4a3178', 0.032);
+  fillStroke(ctx, '#6d4aa8', 0.032);
   // Glove fingers closing on the hand.
   circ(ctx, 0.42 + reach, -1.2, 0.055); fillStroke(ctx, '#ffd9b3', 0.025);
   for (let i = 0; i < 3; i++) {
@@ -826,7 +826,7 @@ function paintThief(ctx, x, y, h, phase) {
   ctx.beginPath(); ctx.moveTo(-0.05, -0.95);
   ctx.quadraticCurveTo(-0.3, -0.94 + wave, -0.53, -0.76 + wave);
   ctx.quadraticCurveTo(-0.3, -0.82 + wave, -0.07, -0.87); ctx.closePath();
-  fillStroke(ctx, '#d62828', 0.026);
+  fillStroke(ctx, '#e83a30', 0.026);
   ctx.beginPath(); ctx.moveTo(-0.06, -0.88);
   ctx.quadraticCurveTo(-0.25, -0.83 - wave, -0.41, -0.68 - wave);
   ctx.quadraticCurveTo(-0.22, -0.75 - wave, -0.05, -0.81); ctx.closePath();
@@ -838,7 +838,7 @@ function paintThief(ctx, x, y, h, phase) {
   ctx.beginPath(); ctx.arc(0.01, -0.96, 0.055, 0.15, Math.PI - 0.4);
   ctx.strokeStyle = '#8a4b2a'; ctx.lineWidth = 0.026; ctx.stroke();
   poly(ctx, [[-0.15, -1.1], [0.15, -1.1], [0.1, -1.24], [-0.08, -1.24]]);
-  fillStroke(ctx, '#2f1d4d', 0.028);
+  fillStroke(ctx, '#463073', 0.028);
   rr(ctx, -0.155, -1.13, 0.33, 0.045, 0.02); fillStroke(ctx, '#402a66', 0.022);
   circ(ctx, 0.02, -1.26, 0.035); fillStroke(ctx, GOLD, 0.02);
   // Gold rim light: reaching arm, coat edge, hat, scarf and boot — one hot
@@ -846,11 +846,11 @@ function paintThief(ctx, x, y, h, phase) {
   ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(0.12, -0.9);
   ctx.quadraticCurveTo(0.3 + reach, -1.08, 0.44 + reach, -1.2);
-  ctx.strokeStyle = 'rgba(255,211,77,1)'; ctx.lineWidth = 0.045; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,224,130,1)'; ctx.lineWidth = 0.058; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(0.13, -0.88); ctx.quadraticCurveTo(0.17, -0.66, 0.13, -0.47);
-  ctx.strokeStyle = 'rgba(255,211,77,0.95)'; ctx.lineWidth = 0.04; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,224,130,0.98)'; ctx.lineWidth = 0.052; ctx.stroke();
   ctx.beginPath(); ctx.arc(0, -1.02, 0.135, -0.9, 0.7);
-  ctx.strokeStyle = 'rgba(255,211,77,0.95)'; ctx.lineWidth = 0.035; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,224,130,0.98)'; ctx.lineWidth = 0.046; ctx.stroke();
   line(ctx, -0.155, -1.095, 0.175, -1.095);
   ctx.strokeStyle = 'rgba(255,211,77,0.9)'; ctx.lineWidth = 0.03; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(-0.07, -0.94);
@@ -903,7 +903,7 @@ function getPanelCanvas(side) {
 
 function paintObjectAt(ctx, obj, nx, ny, scene, phase, opts = {}) {
   const pw = LAYOUT.panelL.w; const ph = LAYOUT.panelL.h;
-  const size = obj.s * pw * (obj.hero ? (HERO_SCALE[obj.kind] || 1) : 1);
+  const size = obj.s * pw * 1.18 * (obj.hero ? (HERO_SCALE[obj.kind] || 1) : 1);
   ctx.save();
   ctx.translate(nx * pw, ny * ph);
   // Contact shadow under every object.
@@ -928,7 +928,7 @@ function paintObjectAt(ctx, obj, nx, ny, scene, phase, opts = {}) {
 // dashed luminous ring — "it exists at another second", never a solid object.
 function paintGhost(ctx, obj, nx, ny, scene, phase, color = '#ffe9b0') {
   const pw = LAYOUT.panelL.w; const ph = LAYOUT.panelL.h;
-  const size = obj.s * pw;
+  const size = obj.s * pw * 1.18;
   const base = ctx.globalAlpha; // the faint right-panel variant multiplies through
   ctx.save();
   ctx.translate(nx * pw, ny * ph);
@@ -982,15 +982,6 @@ function paintTrail(ctx, state, diff, side) {
     [x2 + Math.cos(a + 2.5) * 18, y2 + Math.sin(a + 2.5) * 18],
     [x2 + Math.cos(a - 2.5) * 18, y2 + Math.sin(a - 2.5) * 18]]);
   fillStroke(ctx, side === 'L' ? '#6ee7ff' : '#ff7ad9', 0.14);
-  if (side === 'R' && diff.found) {
-    const label = 'ORBITS BACKWARD';
-    ctx.font = `800 14px ${SANS}`;
-    const w = ctx.measureText(label).width + 24;
-    const tx = Math.min(Math.max(x2 - w - 8, 6), pw - w - 6);
-    const ty = Math.min(Math.max(y2 + 54, 6), ph - 40);
-    pill(ctx, tx, ty, w, 28, 'rgba(22,15,36,0.94)', '#ff7ad9', 2);
-    text(ctx, label, tx + w / 2, ty + 15, 14, '#ff7ad9', 'center');
-  }
 }
 
 function renderPanel(state, side) {
@@ -1073,7 +1064,7 @@ function renderPanel(state, side) {
   // The thief climbs the hero in both pictures, glove on the second hand.
   // 1.25x the first build, feet low and left so his scarf clears the swapped
   // star (shot 1) and his glove clears the phase gauge; markers draw over him.
-  paintThief(ctx, pw * 0.23, ph * 0.94, ph * 0.585, phase);
+  paintThief(ctx, pw * 0.23, ph * 0.94, ph * 0.555, phase);
 
   // Ambient particles, a pure function of phase (deterministic in shot mode).
   const prng = rngFrom(555 + scene.index * 31);
@@ -1087,8 +1078,55 @@ function renderPanel(state, side) {
   }
   ctx.globalAlpha = 1;
 
-  // Hint quadrant.
-  if (state.hint && state.clock < state.hint.until) {
+  // Proof labels live on the right (edit) panel only, short and large:
+  // MELTS 8.0s / EXISTS 9.5s / ORBITS \u21a9 at 28px, placed by a deterministic
+  // candidate search that keeps every pill inside the panel and clear of the
+  // frame label, the found markers and each other (v2 clipped ORBITS BACKWA
+  // at the panel edge and duplicated MELTS on both panels).
+  const occupied = [{ x: 6, y: 6, w: 238, h: 36 }]; // panel-frame label zone
+  for (const diff of scene.diffs) {
+    if (!diff.found) continue;
+    const p = diffAnchor(diff, phase, side);
+    occupied.push({ x: p.x * pw - 44, y: p.y * ph - 44, w: 88, h: 88 });
+  }
+  const overlapArea = (a, b) => {
+    const ox = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
+    const oy = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    return ox * oy;
+  };
+  function proofLabel(label, ax, ay, color, size = 28) {
+    ctx.font = `800 ${size}px ${SANS}`;
+    const w = ctx.measureText(label).width + 38;
+    const h = size + 14;
+    const raw = [
+      [ax - w / 2, ay + 50], [ax - w / 2, ay - 50 - h],
+      [ax + 52, ay - h / 2], [ax - 52 - w, ay - h / 2],
+      [ax - w + 30, ay + 50], [ax - 30, ay + 50],
+      [ax - w + 30, ay - 50 - h], [ax - 30, ay - 50 - h],
+    ];
+    let best = null;
+    for (const [rx, ry] of raw) {
+      const rect = {
+        x: Math.min(Math.max(rx, 6), pw - w - 6),
+        y: Math.min(Math.max(ry, 6), ph - h - 6), w, h,
+      };
+      const overlap = occupied.reduce((sum, o) => sum + overlapArea(rect,
+        { x: o.x - 5, y: o.y - 5, w: o.w + 10, h: o.h + 10 }), 0);
+      const dist = Math.hypot(rect.x + w / 2 - ax, rect.y + h / 2 - ay);
+      const score = overlap * 10 + dist;
+      if (!best || score < best.score) best = { rect, score };
+    }
+    const { rect } = best;
+    line(ctx, ax, ay, rect.x + w / 2, rect.y + h / 2);
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.stroke();
+    pill(ctx, rect.x, rect.y, w, h, 'rgba(20,13,34,0.95)', color, 3);
+    text(ctx, label, rect.x + w / 2, rect.y + h / 2 + 1, size, color, 'center');
+    occupied.push(rect);
+    return rect;
+  }
+
+  // Hint quadrant: right panel only (the left stays the clean comparison).
+  if (side === 'R' && state.hint && state.clock < state.hint.until) {
     const qx = (state.hint.quadrant % 2) * pw / 2;
     const qy = Math.floor(state.hint.quadrant / 2) * ph / 2;
     ctx.save();
@@ -1098,47 +1136,53 @@ function renderPanel(state, side) {
     ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5;
     ctx.strokeRect(qx + 4, qy + 4, pw / 2 - 8, ph / 2 - 8);
     ctx.restore();
-    const labelY = qy === 0 ? qy + 46 : qy + 12;
-    pill(ctx, qx + 14, labelY, 196, 30, 'rgba(22,15,36,0.92)');
-    text(ctx, `HINT QUADRANT -150`, qx + 112, labelY + 16, 16, GOLD, 'center');
   }
 
-  // Found markers: thick gold rings, readable at 300px (diameter 76 stage px).
+  // Found markers: thick gold rings r39, readable at 300px.
   for (const diff of scene.diffs) {
     if (!diff.found) continue;
     const p = diffAnchor(diff, phase, side);
     const x = p.x * pw; const y = p.y * ph;
     ctx.save();
-    ctx.shadowColor = GOLD; ctx.shadowBlur = 18;
-    circ(ctx, x, y, 45);
-    ctx.strokeStyle = INK; ctx.lineWidth = 14; ctx.stroke();
-    circ(ctx, x, y, 45);
-    ctx.strokeStyle = GOLD; ctx.lineWidth = 10; ctx.stroke();
+    ctx.shadowColor = GOLD; ctx.shadowBlur = 16;
+    circ(ctx, x, y, 39);
+    ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.stroke();
+    circ(ctx, x, y, 39);
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 9; ctx.stroke();
     ctx.restore();
-    circ(ctx, x + 32, y - 32, 16);
+    circ(ctx, x + 28, y - 28, 14);
     fillStroke(ctx, GOLD, 0.18);
     ctx.beginPath();
-    ctx.moveTo(x + 24, y - 32); ctx.lineTo(x + 30, y - 25); ctx.lineTo(x + 41, y - 40);
+    ctx.moveTo(x + 21, y - 28); ctx.lineTo(x + 26, y - 22); ctx.lineTo(x + 36, y - 35);
     ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.stroke();
-    if (diff.category === 'phase') {
-      const label = `PHASE-ONLY · MELTS ${((diff.window.start + diff.window.len) % 12).toFixed(1)}s`;
-      ctx.font = `800 16px ${SANS}`;
-      const w = ctx.measureText(label).width + 30;
-      const tx = Math.min(Math.max(x - w / 2, 6), pw - w - 6);
-      const ty = y - 84 < 6 ? y + 48 : y - 84;
-      pill(ctx, tx, ty, w, 32, 'rgba(22,15,36,0.94)');
-      circ(ctx, tx + 17, ty + 16, 8);
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 2.4; ctx.stroke();
-      line(ctx, tx + 17, ty + 16, tx + 17, ty + 10);
-      line(ctx, tx + 17, ty + 16, tx + 22, ty + 18);
-      ctx.stroke();
-      text(ctx, label, tx + w / 2 + 8, ty + 17, 16, GOLD, 'center');
-      line(ctx, x, y - 45, x, ty + 32);
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5; ctx.stroke();
+  }
+
+  if (side === 'R') {
+    const latest = (cat) => scene.diffs
+      .filter((d) => d.category === cat && d.found)
+      .sort((a, b) => (b.foundAtPhase || 0) - (a.foundAtPhase || 0))[0];
+    const phaseFound = latest('phase');
+    if (phaseFound) {
+      const p = diffAnchor(phaseFound, phase, side);
+      proofLabel(`MELTS ${((phaseFound.window.start + phaseFound.window.len) % PHASE_LOOP).toFixed(1)}s`,
+        p.x * pw, p.y * ph, GOLD);
+    }
+    const absent = scene.diffs
+      .filter((d) => d.category === 'phase' && !d.found && !phaseActive(d, phase))
+      .sort((a, b) => ((a.window.start - phase + PHASE_LOOP) % PHASE_LOOP)
+        - ((b.window.start - phase + PHASE_LOOP) % PHASE_LOOP))[0];
+    if (absent) {
+      const p = diffAnchor(absent, phase, side);
+      proofLabel(`EXISTS ${absent.window.start.toFixed(1)}s`, p.x * pw, p.y * ph, '#ffe9b0');
+    }
+    const orbitFound = latest('orbit');
+    if (orbitFound) {
+      const p = diffAnchor(orbitFound, phase, side);
+      proofLabel('ORBITS \u21a9', p.x * pw, p.y * ph, '#ff7ad9');
     }
   }
 
-  // Wrong-click ripples and floating score.
+  // Wrong-click ripples and floating score (giant: +780 reads at thumbnail size).
   for (const r of state.ripples) {
     if (r.side !== side) continue;
     const age = state.clock - r.at;
@@ -1154,7 +1198,13 @@ function renderPanel(state, side) {
     if (f.side !== side) continue;
     const age = state.clock - f.at;
     ctx.globalAlpha = Math.max(0, 1 - age / 1.6);
-    shadowText(ctx, f.text, f.x * pw, f.y * ph - age * 34, 30, f.color, 'center');
+    ctx.font = `800 48px ${SERIF}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = INK; ctx.lineWidth = 9;
+    ctx.strokeText(f.text, f.x * pw, f.y * ph - age * 34);
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.text, f.x * pw, f.y * ph - age * 34);
     ctx.globalAlpha = 1;
   }
   return cv;
@@ -1166,10 +1216,10 @@ function panelFrame(ctx, rect, label, accent) {
   ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.stroke();
   rr(ctx, rect.x - 1, rect.y - 1, rect.w + 2, rect.h + 2, 12);
   ctx.strokeStyle = 'rgba(10,6,20,0.8)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.font = `700 16px ${SANS}`;
-  const lw = ctx.measureText(label).width + 36;
-  pill(ctx, rect.x + 12, rect.y + 10, lw, 30, 'rgba(22,15,36,0.9)', accent, 2);
-  text(ctx, label, rect.x + 12 + lw / 2, rect.y + 26, 16, CREAM, 'center');
+  ctx.font = `700 15px ${SANS}`;
+  const lw = ctx.measureText(label).width + 32;
+  pill(ctx, rect.x + 10, rect.y + 8, lw, 27, 'rgba(20,13,34,0.9)', accent, 2);
+  text(ctx, label, rect.x + 10 + lw / 2, rect.y + 22, 15, CREAM, 'center');
 }
 
 function drawBanner(ctx, state) {
@@ -1178,15 +1228,26 @@ function drawBanner(ctx, state) {
   grad.addColorStop(0, '#2e2438'); grad.addColorStop(0.5, '#40304a'); grad.addColorStop(1, '#2e2438');
   ctx.fillStyle = grad; ctx.fillRect(b.x, b.y, b.w, b.h);
   ctx.fillStyle = GOLD; ctx.fillRect(0, b.h - 3, W, 3);
-  text(ctx, 'THE SECOND HAND', 18, 18, 19, GOLD, 'left', SERIF, 800);
-  text(ctx, 'THIEF', 18, 41, 19, '#ff8a5c', 'left', SERIF, 800);
-  shadowText(ctx, 'SOME DIFFERENCES EXIST ONLY AT ONE SECOND.', 640, 29, 27, CREAM, 'center');
-  text(ctx, 'SCORE', 1036, 16, 13, '#cbb8ff', 'center');
-  shadowText(ctx, fmtScore(state.score), 1036, 40, 27, GOLD, 'center');
-  text(ctx, 'TIME', 1138, 16, 13, '#cbb8ff', 'center');
-  shadowText(ctx, fmtTime(state.timer), 1138, 40, 27, state.timer < 20 ? '#ff5c5c' : CREAM, 'center');
-  pill(ctx, 1196, 12, 70, 34, state.combo > 1 ? '#7a2c0e' : 'rgba(255,255,255,0.08)', '#ff8a5c', 2);
-  text(ctx, `x${state.combo}`, 1231, 30, 22, '#ffb703', 'center', SERIF, 800);
+  // Title one line; the headline (shot 2) takes the slogan slot here instead of
+  // overlaying the panels and burying their frame labels.
+  ctx.font = `800 18px ${SERIF}`;
+  const titleA = 'THE SECOND HAND ';
+  text(ctx, titleA, 16, 19, 18, GOLD, 'left', SERIF, 800);
+  text(ctx, 'THIEF', 16 + ctx.measureText(titleA).width, 19, 18, '#ff8a5c', 'left', SERIF, 800);
+  const centre = state.headline || 'SOME DIFFERENCES EXIST ONLY AT ONE SECOND.';
+  let size = state.headline ? 22 : 23;
+  ctx.font = `800 ${size}px ${SERIF}`;
+  while (size > 13 && ctx.measureText(centre).width > 628) {
+    size -= 0.5;
+    ctx.font = `800 ${size}px ${SERIF}`;
+  }
+  shadowText(ctx, centre, 592, 19, size, state.headline ? GOLD : CREAM, 'center');
+  text(ctx, 'SCORE', 1002, 10, 10, '#cbb8ff', 'center');
+  shadowText(ctx, fmtScore(state.score), 1002, 26, 20, GOLD, 'center');
+  text(ctx, 'TIME', 1108, 10, 10, '#cbb8ff', 'center');
+  shadowText(ctx, fmtTime(state.timer), 1108, 26, 20, state.timer < 20 ? '#ff5c5c' : CREAM, 'center');
+  pill(ctx, 1176, 5, 88, 27, state.combo > 1 ? '#7a2c0e' : 'rgba(255,255,255,0.08)', '#ff8a5c', 2);
+  text(ctx, `x${state.combo}`, 1220, 19, 19, '#ffb703', 'center', SERIF, 800);
 }
 
 function drawStrip(ctx, state) {
@@ -1194,13 +1255,23 @@ function drawStrip(ctx, state) {
   ctx.fillStyle = '#211a30'; ctx.fillRect(s.x, s.y, s.w, s.h);
   const found = foundCount(state);
   const left = state.scene.diffs.length - found;
-  const counterA = `${found}/${state.scene.diffs.length} FOUND · `;
-  shadowText(ctx, counterA, 18, s.y + 19, 30, GOLD, 'left');
-  ctx.font = `800 30px ${SANS}`;
-  shadowText(ctx, `${left} LEFT`, 18 + ctx.measureText(counterA).width, s.y + 19, 30, '#ff7a3c', 'left');
-  text(ctx, '12 SCENES · 108 DIFFERENCES · 36 PHASE-ONLY · 6 MUTATIONS · 144 PHASE-STATES',
-    652, s.y + 18, 16, '#9fe8ff', 'center');
-  shadowText(ctx, `CAMPAIGN ${state.totalFound}/${TOTAL_DIFFS}`, 1262, s.y + 18, 20, '#9dff57', 'right');
+  const counterA = `${found}/${state.scene.diffs.length} FOUND \u00b7 `;
+  shadowText(ctx, counterA, 18, s.y + 15, 21, GOLD, 'left');
+  ctx.font = `800 21px ${SANS}`;
+  shadowText(ctx, `${left} LEFT`, 18 + ctx.measureText(counterA).width, s.y + 15, 21, '#ff7a3c', 'left');
+  // Centre carries the live message (the duplicated 16px generator strip is gone;
+  // those totals live in the codex/audit where they are proven).
+  const msg = state.message && state.clock < state.message.until
+    ? state.message
+    : { text: state.screen === 'codex' ? 'SCENE CODEX' : state.screen === 'audit' ? 'CAMPAIGN AUDIT' : 'SCRUB \u00b7 FREEZE \u00b7 MARK', color: '#9fe8ff' };
+  let size = 18;
+  ctx.font = `700 ${size}px ${SANS}`;
+  while (size > 11 && ctx.measureText(msg.text).width > 720) {
+    size -= 0.5;
+    ctx.font = `700 ${size}px ${SANS}`;
+  }
+  text(ctx, msg.text, 640, s.y + 15, size, msg.color, 'center');
+  shadowText(ctx, `CAMPAIGN ${state.totalFound}/${TOTAL_DIFFS}`, 1262, s.y + 15, 20, '#9dff57', 'right');
 }
 
 function drawScrubber(ctx, state) {
@@ -1209,10 +1280,9 @@ function drawScrubber(ctx, state) {
   ctx.fillStyle = '#262038'; ctx.fill();
   ctx.strokeStyle = state.frozen ? '#6ee7ff' : GOLD; ctx.lineWidth = state.frozen ? 4 : 2.5; ctx.stroke();
   const trackX = r.x + 118; const trackW = r.w - 150;
-  const trackY = r.y + 17;
-  // Phase label, hero-sized.
-  shadowText(ctx, `${state.phase.toFixed(1)}s`, r.x + 58, r.y + 20, 30, state.frozen ? '#6ee7ff' : GOLD, 'center');
-  text(ctx, state.frozen ? 'FROZEN' : 'PHASE', r.x + 58, r.y + 42, 13, '#cbb8ff', 'center');
+  const trackY = r.y + 15;
+  shadowText(ctx, `${state.phase.toFixed(1)}s`, r.x + 58, r.y + 17, 30, state.frozen ? '#6ee7ff' : GOLD, 'center');
+  text(ctx, state.frozen ? 'FROZEN' : 'PHASE', r.x + 58, r.y + 36, 12, '#cbb8ff', 'center');
   // Existence windows of every phase difference, painted on the track.
   rr(ctx, trackX, trackY - 8, trackW, 16, 8);
   ctx.fillStyle = '#0d2b33'; ctx.fill();
@@ -1232,26 +1302,27 @@ function drawScrubber(ctx, state) {
   }
   for (let i = 0; i <= 12; i++) {
     const x = trackX + (i / 12) * trackW;
-    line(ctx, x, trackY + 10, x, trackY + (i % 3 === 0 ? 18 : 14));
+    line(ctx, x, trackY + 9, x, trackY + (i % 3 === 0 ? 15 : 12));
     ctx.strokeStyle = 'rgba(255,246,224,0.65)'; ctx.lineWidth = 2; ctx.stroke();
-    if (i % 3 === 0) text(ctx, `${i}`, x, trackY + 27, 13, '#cbb8ff', 'center');
   }
   // Playhead: a red second hand with a glove-sized knob.
   const px = trackX + (state.phase / PHASE_LOOP) * trackW;
   line(ctx, px, r.y + 4, px, r.y + r.h - 4);
   ctx.strokeStyle = '#e4572e'; ctx.lineWidth = 4; ctx.stroke();
-  circ(ctx, px, trackY, 13); fillStroke(ctx, '#e4572e', 0.16);
+  circ(ctx, px, trackY, 12); fillStroke(ctx, '#e4572e', 0.16);
   circ(ctx, px, trackY, 5); ctx.fillStyle = '#fff'; ctx.fill();
-  // Existence readout: how many phase-only differences live right now, and the melt.
+  // Existence readout, sim-true: how many phase-only differences live right now.
   const active = state.scene.diffs.filter((d) => d.category === 'phase' && phaseActive(d, state.phase));
   const melts = active.map((d) => meltsIn(d, state.phase)).filter((v) => v !== null);
   const nextMelt = melts.length ? Math.min(...melts) : null;
   const meltAt = nextMelt !== null ? (state.phase + nextMelt) % PHASE_LOOP : null;
   const label = active.length
-    ? `${active.length} PHASE-ONLY EXIST NOW · MELTS AT ${meltAt.toFixed(1)}s`
-    : 'NO PHASE-ONLY DIFFERENCE EXISTS NOW — SCRUB ◀ ▶';
-  pill(ctx, trackX + trackW - 452, r.y + r.h - 24, 430, 24, 'rgba(22,15,36,0.92)', active.length ? GOLD : '#6ee7ff', 2);
-  text(ctx, label, trackX + trackW - 237, r.y + r.h - 11, 15, active.length ? GOLD : '#9fe8ff', 'center');
+    ? `${active.length} EXIST NOW \u00b7 MELTS ${meltAt.toFixed(1)}s`
+    : 'NONE EXIST NOW \u2014 SCRUB';
+  ctx.font = `800 16px ${SANS}`;
+  const lw = ctx.measureText(label).width + 32;
+  pill(ctx, trackX + trackW - lw, r.y + r.h - 21, lw, 20, 'rgba(20,13,34,0.92)', active.length ? GOLD : '#6ee7ff', 2);
+  text(ctx, label, trackX + trackW - lw / 2, r.y + r.h - 10, 16, active.length ? GOLD : '#9fe8ff', 'center');
 }
 
 function drawButtons(ctx, state) {
@@ -1262,37 +1333,57 @@ function drawButtons(ctx, state) {
     ctx.fill();
     ctx.strokeStyle = on ? (btn.id === 'freeze' ? '#6ee7ff' : GOLD) : 'rgba(255,211,77,0.55)';
     ctx.lineWidth = on ? 4 : 2; ctx.stroke();
-    text(ctx, btn.label, btn.x + btn.w / 2, btn.y + 17, 16, on ? '#fff' : CREAM, 'center');
-    text(ctx, `[${btn.key}]`, btn.x + btn.w / 2, btn.y + 37, 13, '#cbb8ff', 'center');
+    text(ctx, btn.label, btn.x + btn.w / 2, btn.y + 15, 16, on ? '#fff' : CREAM, 'center');
+    text(ctx, `[${btn.key}]`, btn.x + btn.w / 2, btn.y + 32, 12, '#cbb8ff', 'center');
     if (btn.id === 'freeze') {
-      rr(ctx, btn.x + 10, btn.y + btn.h - 9, btn.w - 20, 5, 2);
+      rr(ctx, btn.x + 10, btn.y + btn.h - 7, btn.w - 20, 4, 2);
       ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fill();
-      rr(ctx, btn.x + 10, btn.y + btn.h - 9, (btn.w - 20) * state.freezeEnergy / 100, 5, 2);
+      rr(ctx, btn.x + 10, btn.y + btn.h - 7, (btn.w - 20) * state.freezeEnergy / 100, 4, 2);
       ctx.fillStyle = state.freezeEnergy < 25 ? '#ff5c5c' : '#6ee7ff'; ctx.fill();
     }
   }
 }
 
 function drawPlan(ctx, state) {
+  // One 56px row, three quantified facts, all read straight from the sim:
+  // giant LEFT count, giant soonest melt/existence second, THEN forecast with
+  // the unfound-live count and seconds until the next unfound phase event.
   const r = LAYOUT.plan;
   rr(ctx, r.x, r.y, r.w, r.h, 12);
   ctx.fillStyle = '#262038'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255,211,77,0.5)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = state.frozen ? '#6ee7ff' : 'rgba(255,211,77,0.5)';
+  ctx.lineWidth = state.frozen ? 3 : 2; ctx.stroke();
+  const left = state.scene.diffs.length - foundCount(state);
+  shadowText(ctx, `${left} LEFT`, r.x + 88, r.y + 30, 48, '#ff7a3c', 'center');
+  line(ctx, r.x + 168, r.y + 8, r.x + 168, r.y + r.h - 8);
+  ctx.strokeStyle = 'rgba(255,246,224,0.25)'; ctx.lineWidth = 2; ctx.stroke();
+  const active = state.scene.diffs.filter((d) => d.category === 'phase' && phaseActive(d, state.phase));
+  const melts = active.map((d) => meltsIn(d, state.phase)).filter((v) => v !== null);
   const events = nextPhaseEvents(state.scene, state.phase);
-  const active = activePhaseCount(state);
-  const next = events[0]; const then = events[1];
-  const fmtEv = (ev) => ev ? `${ev.at.toFixed(1)}s ${ev.kind === 'melts' ? 'ONE MELTS' : 'ONE APPEARS'}` : 'ALL CAUGHT';
-  pill(ctx, r.x + 14, r.y + 12, 288, 36, state.frozen ? '#0e4d5c' : '#33204f', state.frozen ? '#6ee7ff' : GOLD, 2);
-  text(ctx, state.frozen ? `NEXT MARK ${active} BEFORE MELT` : `NEXT FREEZE ${state.phase.toFixed(1)}s`,
-    r.x + 158, r.y + 31, 17, '#fff', 'center');
-  pill(ctx, r.x + 314, r.y + 12, 288, 36, '#33204f', '#c39bff', 2);
-  text(ctx, `THEN ${fmtEv(then || next)}`, r.x + 458, r.y + 31, 17, '#e8ddff', 'center');
-  const msg = state.message && state.clock < state.message.until
-    ? state.message
-    : { text: 'SCRUB THE PHASE · FREEZE THE SECOND · MARK WHAT ONLY EXISTS THEN', color: '#e8ddff' };
-  text(ctx, msg.text, r.x + r.w / 2, r.y + 68, 16, msg.color, 'center');
-  text(ctx, 'WRONG CLICK -3s · HINT -150 · SCRUB ANYTIME ◀ ▶',
-    r.x + r.w / 2, r.y + 90, 13, '#9fe8ff', 'center');
+  const next = events[0];
+  let centre;
+  if (melts.length) centre = `MELTS ${((state.phase + Math.min(...melts)) % PHASE_LOOP).toFixed(1)}s`;
+  else if (next) centre = `EXISTS ${next.at.toFixed(1)}s`;
+  else centre = 'ALL CAUGHT';
+  let size = 46;
+  ctx.font = `800 ${size}px ${SERIF}`;
+  while (size > 30 && ctx.measureText(centre).width > 252) {
+    size -= 1;
+    ctx.font = `800 ${size}px ${SERIF}`;
+  }
+  shadowText(ctx, centre, r.x + 302, r.y + 30, size, GOLD, 'center');
+  line(ctx, r.x + 438, r.y + 8, r.x + 438, r.y + r.h - 8);
+  ctx.strokeStyle = 'rgba(255,246,224,0.25)'; ctx.lineWidth = 2; ctx.stroke();
+  const unfoundLive = active.filter((d) => !d.found).length;
+  if (next) {
+    text(ctx, `THEN ${next.at.toFixed(1)}s ${next.kind === 'melts' ? 'MELTS' : 'APPEARS'}`,
+      r.x + 526, r.y + 17, 18, '#e8ddff', 'center');
+    text(ctx, `${unfoundLive} TO MARK \u00b7 IN ${next.in.toFixed(1)}s`,
+      r.x + 526, r.y + 40, 17, '#9fe8ff', 'center');
+  } else {
+    text(ctx, 'PHASE-ONLY DONE', r.x + 526, r.y + 17, 18, '#9dff57', 'center');
+    text(ctx, `${left} TO MARK`, r.x + 526, r.y + 40, 17, '#9fe8ff', 'center');
+  }
 }
 
 function drawLegend(ctx, state) {
@@ -1300,44 +1391,41 @@ function drawLegend(ctx, state) {
   rr(ctx, r.x, r.y, r.w, r.h, 12);
   ctx.fillStyle = '#262038'; ctx.fill();
   ctx.strokeStyle = 'rgba(255,211,77,0.5)'; ctx.lineWidth = 2; ctx.stroke();
+  // Six mutation counts in one row; scene chips keep the lower row.
   CATEGORY_KEYS.forEach((key, i) => {
     const cat = CATEGORIES[key];
     const inScene = state.scene.diffs.filter((d) => d.category === key);
     const got = inScene.filter((d) => d.found).length;
-    const x = r.x + 14 + (i % 3) * 200;
-    const y = r.y + 10 + Math.floor(i / 3) * 27;
-    circ(ctx, x + 9, y + 11, 8); ctx.fillStyle = cat.color; ctx.fill();
+    const short = { phase: 'PHASE', orbit: 'ORBIT', color: 'COLOUR', missing: 'MISS', added: 'ADDED', swapped: 'SWAP' }[key];
+    const x = r.x + 10 + i * 102;
+    circ(ctx, x + 7, r.y + 15, 7); ctx.fillStyle = cat.color; ctx.fill();
     ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.stroke();
-    text(ctx, `${cat.label} ${got}/${inScene.length}`, x + 24, y + 12, 15, CREAM, 'left');
+    text(ctx, `${short} ${got}/${inScene.length}`, x + 19, r.y + 16, 13, CREAM, 'left');
   });
-  // Scene chips (codex jump): cleared = green tick, current = gold.
   for (let i = 0; i < SCENES.length; i++) {
     const c = chipRect(i);
-    rr(ctx, c.x, c.y, c.w, c.h, 7);
+    rr(ctx, c.x, c.y, c.w, c.h, 6);
     ctx.fillStyle = i === state.sceneIndex ? '#7a2c0e' : state.cleared[i] ? '#14532d' : '#241436';
     ctx.fill();
     ctx.strokeStyle = i === state.sceneIndex ? GOLD : 'rgba(255,246,224,0.4)';
     ctx.lineWidth = i === state.sceneIndex ? 3 : 1.5; ctx.stroke();
-    text(ctx, state.cleared[i] ? `${i + 1}✓` : `${i + 1}`, c.x + c.w / 2, c.y + c.h / 2 + 1, 15,
+    text(ctx, state.cleared[i] ? `${i + 1}\u2713` : `${i + 1}`, c.x + c.w / 2, c.y + c.h / 2 + 1, 13,
       i === state.sceneIndex ? '#fff' : CREAM, 'center');
   }
 }
 
-function drawControls(ctx) {
-  const r = LAYOUT.controls;
-  text(ctx, 'CLICK mark · ◀ ▶ scrub · F freeze · H hint · L loupe · C codex · P pause · R restart',
-    r.x + r.w / 2, r.y + 15, 14, '#cbb8ff', 'center');
-}
-
 function drawLoupe(ctx, state, panels) {
+  // Small twin loupe insets in the bottom-right corner of each panel: they
+  // magnify the mouse spot in both pictures without covering the decision.
   if (!state.loupe || !state.mouse.inside) return;
   const { panelL, panelR } = LAYOUT;
   const relX = state.mouse.x - (state.mouse.x < W / 2 ? panelL.x : panelR.x);
   const relY = state.mouse.y - panelL.y;
   if (relX < 0 || relX > panelL.w || relY < 0 || relY > panelL.h) return;
-  const radius = 64; const zoom = 1.9;
+  const radius = 42; const zoom = 1.9;
   for (const [rect, cv] of [[panelL, panels.L], [panelR, panels.R]]) {
-    const cx = rect.x + relX; const cy = rect.y + relY;
+    const cx = rect.x + rect.w - radius - 12;
+    const cy = rect.y + rect.h - radius - 12;
     ctx.save();
     circ(ctx, cx, cy, radius); ctx.clip();
     const srcW = (radius * 2 / zoom) * 2; const srcH = (radius * 2 / zoom) * 2;
@@ -1345,13 +1433,11 @@ function drawLoupe(ctx, state, panels) {
       cx - radius, cy - radius, radius * 2, radius * 2);
     ctx.restore();
     circ(ctx, cx, cy, radius);
-    ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.stroke();
     circ(ctx, cx, cy, radius);
-    ctx.strokeStyle = GOLD; ctx.lineWidth = 5; ctx.stroke();
-    line(ctx, cx - 14, cy, cx + 14, cy); line(ctx, cx, cy - 14, cx, cy + 14);
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 4; ctx.stroke();
+    line(ctx, cx - 11, cy, cx + 11, cy); line(ctx, cx, cy - 11, cx, cy + 11);
     ctx.strokeStyle = 'rgba(255,211,77,0.85)'; ctx.lineWidth = 2; ctx.stroke();
-    pill(ctx, cx - 62, cy + radius - 14, 124, 26, 'rgba(22,15,36,0.92)');
-    text(ctx, 'TWIN LOUPE x1.9', cx, cy + radius - 1, 13, GOLD, 'center');
   }
 }
 
@@ -1359,36 +1445,15 @@ function drawPlay(ctx, state) {
   const panels = { L: renderPanel(state, 'L'), R: renderPanel(state, 'R') };
   ctx.drawImage(panels.L, LAYOUT.panelL.x, LAYOUT.panelL.y, LAYOUT.panelL.w, LAYOUT.panelL.h);
   ctx.drawImage(panels.R, LAYOUT.panelR.x, LAYOUT.panelR.y, LAYOUT.panelR.w, LAYOUT.panelR.h);
-  desatWash(ctx, LAYOUT.panelL.x, LAYOUT.panelL.y, LAYOUT.panelL.w, LAYOUT.panelL.h, 0.14);
-  desatWash(ctx, LAYOUT.panelR.x, LAYOUT.panelR.y, LAYOUT.panelR.w, LAYOUT.panelR.h, 0.14);
+  desatWash(ctx, LAYOUT.panelL.x, LAYOUT.panelL.y, LAYOUT.panelL.w, LAYOUT.panelL.h, 0.12);
+  desatWash(ctx, LAYOUT.panelR.x, LAYOUT.panelR.y, LAYOUT.panelR.w, LAYOUT.panelR.h, 0.12);
   panelFrame(ctx, LAYOUT.panelL, `${state.sceneIndex + 1}/12 ${state.scene.def.short} · THEN ${state.phase.toFixed(1)}s`, '#6ee7ff');
   panelFrame(ctx, LAYOUT.panelR, `NOW · THE THIEF'S EDIT`, '#ff7ad9');
-  if (state.headline) {
-    ctx.font = `800 24px ${SERIF}`;
-    const w = Math.min(1120, ctx.measureText(state.headline).width + 56);
-    pill(ctx, (W - w) / 2, 92, w, 40, 'rgba(22,15,36,0.94)', GOLD, 3);
-    shadowText(ctx, state.headline, W / 2, 113, 23, GOLD, 'center');
-  }
   drawLoupe(ctx, state, panels);
-  // Absent phase ghosts get one timed label on the right picture: when it exists.
-  for (const diff of state.scene.diffs) {
-    if (diff.category !== 'phase' || diff.found || phaseActive(diff, state.phase)) continue;
-    const p = diffAnchor(diff, state.phase, 'R');
-    const x = LAYOUT.panelR.x + p.x * LAYOUT.panelR.w;
-    const y = LAYOUT.panelR.y + p.y * LAYOUT.panelR.h;
-    const label = `EXISTS AT ${diff.window.start.toFixed(1)}s`;
-    ctx.font = `800 15px ${SANS}`;
-    const w = ctx.measureText(label).width + 26;
-    const tx = Math.min(Math.max(x - w / 2, LAYOUT.panelR.x + 6), LAYOUT.panelR.x + LAYOUT.panelR.w - w - 6);
-    const ty = y + 52 > LAYOUT.panelR.y + LAYOUT.panelR.h - 40 ? y - 86 : y + 52;
-    pill(ctx, tx, ty, w, 30, 'rgba(22,15,36,0.94)', '#ffe9b0', 2);
-    text(ctx, label, tx + w / 2, ty + 16, 15, '#ffe9b0', 'center');
-  }
   drawScrubber(ctx, state);
   drawButtons(ctx, state);
   drawPlan(ctx, state);
   drawLegend(ctx, state);
-  drawControls(ctx);
   if (state.paused) overlayCard(ctx, 'PAUSED', ['The second hand waits for you.', 'P resume · R restart scene']);
   if (state.sceneOver === 'clear') {
     const last = state.sceneIndex === SCENES.length - 1;
@@ -1406,12 +1471,12 @@ function drawPlay(ctx, state) {
 }
 
 function overlayCard(ctx, title, lines) {
-  ctx.fillStyle = 'rgba(10,6,20,0.55)'; ctx.fillRect(0, 90, W, 480);
-  rr(ctx, 390, 240, 500, 200, 18);
+  ctx.fillStyle = 'rgba(10,6,20,0.55)'; ctx.fillRect(0, 64, W, 656);
+  rr(ctx, 390, 236, 500, 200, 18);
   ctx.fillStyle = '#262038'; ctx.fill();
   ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.stroke();
-  shadowText(ctx, title, W / 2, 292, 44, GOLD, 'center');
-  lines.forEach((ln, i) => text(ctx, ln, W / 2, 344 + i * 34, 18, CREAM, 'center'));
+  shadowText(ctx, title, W / 2, 288, 44, GOLD, 'center');
+  lines.forEach((ln, i) => text(ctx, ln, W / 2, 340 + i * 34, 18, CREAM, 'center'));
 }
 
 // ---------- codex (shot 3): grid of real miniature scene renders + mutation catalogue ----------
@@ -1449,14 +1514,14 @@ function drawSceneThumb(ctx, sceneIndex, x, y, w, h, phase) {
     }
   }
   speckle(ctx, rng, x, y, w, h * 0.7, 18, ['#ffffff', def.accent, def.accent2], 1.6, 0.55);
-  ctx.fillStyle = def.ground2; ctx.fillRect(x, y + h * 0.72, w, h * 0.28);
+  ctx.fillStyle = def.ground2; ctx.fillRect(x, y + h * 0.72 + 15, w, h * 0.28 - 15);
   for (let col = -1; col < 6; col++) {
-    const cx = x + col * 44 + 22; const cy = y + h * 0.86;
+    const cx = x + col * 44 + 22; const cy = y + h * 0.86 + 8;
     poly(ctx, [[cx, cy - 8], [cx + 20, cy], [cx, cy + 8], [cx - 20, cy]]);
     ctx.fillStyle = hsl(def.hues[(col + 12) % def.hues.length], 62, 52, 0.14);
     ctx.fill();
   }
-  speckle(ctx, rng, x, y + h * 0.72, w, h * 0.28, 14, ['#000', '#fff', def.accent], 1.8, 0.3);
+  speckle(ctx, rng, x, y + h * 0.72 + 15, w, h * 0.28 - 15, 14, ['#000', '#fff', def.accent], 1.8, 0.3);
   // Hero silhouette at miniature scale + a few props: a real render, not an icon.
   ctx.save();
   ctx.translate(x + w / 2, y + h * 0.48);
@@ -1479,29 +1544,29 @@ function drawSceneThumb(ctx, sceneIndex, x, y, w, h, phase) {
 }
 
 function drawCodex(ctx, state) {
-  const bgGrad = ctx.createLinearGradient(0, 90, W, H);
+  const bgGrad = ctx.createLinearGradient(0, 64, W, H);
   bgGrad.addColorStop(0, '#241b38'); bgGrad.addColorStop(0.5, '#1b1626'); bgGrad.addColorStop(1, '#2a1e3e');
-  ctx.fillStyle = bgGrad; ctx.fillRect(0, 90, W, H - 90);
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 64, W, H - 64);
   for (let row = 0; row < 17; row++) {
     for (let col = -1; col < 26; col++) {
       const cx = col * 52 + (row % 2 ? 26 : 0) + 26;
-      const cy = 90 + row * 38 + 19;
+      const cy = 64 + row * 38 + 19;
       poly(ctx, [[cx, cy - 15], [cx + 22, cy], [cx, cy + 15], [cx - 22, cy]]);
       ctx.fillStyle = hsl([42, 190, 330, 150, 265, 16][(row + col + 12) % 6], 72, 60, 0.09);
       ctx.fill();
       ctx.strokeStyle = 'rgba(255,246,224,0.05)'; ctx.lineWidth = 1.4; ctx.stroke();
     }
   }
-  speckle(ctx, rngFrom(31337), 0, 90, W, H - 90, 2600,
+  speckle(ctx, rngFrom(31337), 0, 64, W, H - 64, 2600,
     ['#ffffff', '#cbb8ff', '#6ee7ff', '#ffd34d', '#ff7ad9'], 2.0, 0.26);
   const clearedCount = state.cleared.filter(Boolean).length;
-  shadowText(ctx, `108 DIFFERENCES · 36 EXIST ONLY AT ONE SECOND`, 24, 122, 34, GOLD, 'left');
+  shadowText(ctx, `108 DIFFERENCES · 36 EXIST ONLY AT ONE SECOND`, 24, 102, 36, GOLD, 'left');
   text(ctx, `${clearedCount}/12 SCENES CLEARED · CAMPAIGN ${state.totalFound}/108 · CLICK A SCENE TO ENTER · C BACK`,
-    24, 152, 16, '#9fe8ff', 'left');
-  const gx = 24; const gy = 170; const cw = 196; const ch = 128; const gap = 12;
+    24, 132, 16, '#9fe8ff', 'left');
+  const gx = 24; const gy = 150; const cw = 196; const ch = 148; const gap = 12;
   for (let i = 0; i < 12; i++) {
     const x = gx + (i % 4) * (cw + gap);
-    const y = gy + Math.floor(i / 4) * (ch + 34);
+    const y = gy + Math.floor(i / 4) * (ch + 30);
     drawSceneThumb(ctx, i, x, y, cw, ch, state.phase + i * 0.7);
     if (i === state.sceneIndex) {
       rr(ctx, x - 3, y - 3, cw + 6, ch + 6, 12);
@@ -1524,14 +1589,14 @@ function drawCodex(ctx, state) {
   }
   // Mutation catalogue with a visual example per kind.
   const rx = 884; const rw = 372;
-  rr(ctx, rx, 170, rw, 486, 14);
+  rr(ctx, rx, 150, rw, 518, 14);
   ctx.fillStyle = '#262038'; ctx.fill();
   ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5; ctx.stroke();
-  shadowText(ctx, '6 MUTATIONS', rx + rw / 2, 198, 28, GOLD, 'center');
+  shadowText(ctx, '6 MUTATIONS', rx + rw / 2, 182, 30, GOLD, 'center');
   const totals = { phase: 36, orbit: 18, color: 18, missing: 12, added: 12, swapped: 12 };
   CATEGORY_KEYS.forEach((key, i) => {
     const cat = CATEGORIES[key];
-    const y = 228 + i * 70;
+    const y = 214 + i * 74;
     circ(ctx, rx + 34, y + 18, 17);
     ctx.fillStyle = cat.color; ctx.fill();
     ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.stroke();
@@ -1555,24 +1620,53 @@ function drawCodex(ctx, state) {
     text(ctx, cat.blurb, rx + 70, y + 32, blurbSize, '#cbb8ff', 'left');
     text(ctx, `+${cat.base}`, rx + rw - 18, y + 18, 18, cat.color, 'right', SERIF, 800);
   });
-  text(ctx, '144 PHASE-STATES = 12 SCENES x 12 SECONDS', rx + rw / 2, 640, 15, '#9fe8ff', 'center');
+  text(ctx, '144 PHASE-STATES = 12 SCENES x 12 SECONDS', rx + rw / 2, 646, 15, '#9fe8ff', 'center');
 }
 
 // ---------- audit (shot 4): payoff card over the living final scene ----------
 function drawAudit(ctx, state) {
-  drawPlay(ctx, state);
-  ctx.fillStyle = 'rgba(10,6,20,0.34)'; ctx.fillRect(0, 90, W, H - 90);
-  const x = 205; const y = 116; const w = 870; const h = 552;
+  // Slim payoff card on a clean textured field: no panel/HUD slivers peeking
+  // around the card edges (v2), score back up to 98px.
+  const bgGrad = ctx.createLinearGradient(0, 64, W, H);
+  bgGrad.addColorStop(0, '#241b38'); bgGrad.addColorStop(0.5, '#1b1626'); bgGrad.addColorStop(1, '#2a1e3e');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 64, W, H - 64);
+  for (let row = 0; row < 18; row++) {
+    for (let col = -1; col < 26; col++) {
+      const cx = col * 52 + (row % 2 ? 26 : 0) + 26;
+      const cy = 64 + row * 38 + 19;
+      poly(ctx, [[cx, cy - 15], [cx + 22, cy], [cx, cy + 15], [cx - 22, cy]]);
+      ctx.fillStyle = hsl([42, 190, 330, 150, 265, 16][(row + col + 12) % 6], 72, 60, 0.09);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,246,224,0.05)'; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+  }
+  speckle(ctx, rngFrom(4242), 0, 64, W, H - 64, 3400,
+    ['#ffffff', '#cbb8ff', '#6ee7ff', '#ffd34d', '#ff7ad9'], 2.0, 0.26);
+  const x = 240; const y = 84; const w = 800; const h = 616;
+  // Confetti in the field around the card: the payoff spills out.
+  const crng = rngFrom(20261215);
+  for (let i = 0; i < 180; i++) {
+    let cx = crng() * W; let cy = 70 + crng() * (H - 76);
+    if (cx > x - 16 && cx < x + w + 16 && cy > y - 16 && cy < y + h + 16) {
+      cx = crng() < 0.5 ? crng() * (x - 28) : x + w + 28 + crng() * (W - x - w - 28);
+    }
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(crng() * Math.PI);
+    ctx.globalAlpha = 0.55 + crng() * 0.45;
+    ctx.fillStyle = hsl([42, 190, 330, 150, 265, 16][Math.floor(crng() * 6)], 88, 62);
+    if (crng() < 0.4) { circ(ctx, 0, 0, 2.4 + crng() * 2.4); ctx.fill(); }
+    else ctx.fillRect(-5 - crng() * 4, -2, 10 + crng() * 8, 3.4 + crng() * 2.4);
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
   rr(ctx, x, y, w, h, 20);
   const grad = ctx.createLinearGradient(x, y, x + w, y + h);
   grad.addColorStop(0, '#3d2f56'); grad.addColorStop(0.45, '#2c2145');
   grad.addColorStop(0.75, '#352a52'); grad.addColorStop(1, '#241c34');
   ctx.fillStyle = grad; ctx.fill();
   ctx.save(); rr(ctx, x, y, w, h, 20); ctx.clip();
-  // Textured card, same wallpaper language as the scenes: multi-hue diamonds,
-  // corner glows, a watermark gear, denser star speckle. Score stays on top.
-  for (let row = 0; row < 15; row++) {
-    for (let col = -1; col < 18; col++) {
+  for (let row = 0; row < 17; row++) {
+    for (let col = -1; col < 17; col++) {
       const cx = x + col * 52 + (row % 2 ? 26 : 0) + 26;
       const cy = y + row * 38 + 19;
       poly(ctx, [[cx, cy - 15], [cx + 22, cy], [cx, cy + 15], [cx - 22, cy]]);
@@ -1589,16 +1683,13 @@ function drawAudit(ctx, state) {
     ctx.fillStyle = glow; ctx.fillRect(x, y, w, h);
   }
   ctx.save();
-  ctx.translate(x + w - 150, y + h - 130); ctx.scale(2.4, 2.4);
+  ctx.translate(x + w - 130, y + h - 120); ctx.scale(2.2, 2.2);
   ctx.globalAlpha = 0.09; gearShape(ctx, 42, 0.42, 10, 82, 58);
   ctx.restore();
-  ctx.save();
-  ctx.translate(x + 105, y + h - 105); ctx.scale(1.7, 1.7);
-  ctx.globalAlpha = 0.08; gearShape(ctx, 190, 0.42, 9, 78, 58);
-  ctx.restore();
-  speckle(ctx, rngFrom(4242), x, y, w, h, 2500,
+  speckle(ctx, rngFrom(777), x, y, w, h, 2800,
     ['#ffffff', '#cbb8ff', '#6ee7ff', '#ffd34d', '#ff7ad9'], 2.1, 0.28);
   ctx.restore();
+  rr(ctx, x, y, w, h, 20);
   ctx.strokeStyle = GOLD; ctx.lineWidth = 4; ctx.stroke();
   rr(ctx, x + 10, y + 10, w - 20, h - 20, 15);
   ctx.strokeStyle = 'rgba(255,211,77,0.45)'; ctx.lineWidth = 2; ctx.stroke();
@@ -1606,74 +1697,56 @@ function drawAudit(ctx, state) {
     poly(ctx, [[cx, cy - 9], [cx + 9, cy], [cx, cy + 9], [cx - 9, cy]]);
     ctx.fillStyle = GOLD; ctx.fill();
   }
-  // Confetti in the living-scene border around the card: the payoff spills out.
-  const crng = rngFrom(20261215);
-  for (let i = 0; i < 120; i++) {
-    let cx = crng() * W; let cy = 96 + crng() * (H - 100);
-    if (cx > x - 14 && cx < x + w + 14 && cy > y - 14 && cy < y + h + 14) {
-      if (crng() < 0.5) cx = crng() < 0.5 ? crng() * (x - 24) : x + w + 24 + crng() * (W - x - w - 24);
-      else cy = crng() < 0.5 ? 96 + crng() * 16 : y + h + 16 + crng() * (H - y - h - 20);
-    }
-    ctx.save();
-    ctx.translate(cx, cy); ctx.rotate(crng() * Math.PI);
-    ctx.globalAlpha = 0.55 + crng() * 0.45;
-    ctx.fillStyle = hsl([42, 190, 330, 150, 265, 16][Math.floor(crng() * 6)], 88, 62);
-    if (crng() < 0.4) { circ(ctx, 0, 0, 2.4 + crng() * 2.4); ctx.fill(); }
-    else ctx.fillRect(-5 - crng() * 4, -2, 10 + crng() * 8, 3.4 + crng() * 2.4);
-    ctx.restore();
-  }
-  ctx.globalAlpha = 1;
-  text(ctx, 'CAMPAIGN AUDIT — THE THIEF, ACCOUNTED FOR', x + w / 2, y + 36, 20, '#cbb8ff', 'center');
-  shadowText(ctx, fmtScore(state.score), x + 252, y + 118, 82, GOLD, 'center');
-  text(ctx, 'FINAL SCORE', x + 252, y + 172, 16, '#cbb8ff', 'center');
-  circ(ctx, x + 478, y + 112, 54);
+  text(ctx, 'CAMPAIGN AUDIT \u2014 THE THIEF, ACCOUNTED FOR', x + w / 2, y + 38, 20, '#cbb8ff', 'center');
+  shadowText(ctx, fmtScore(state.score), x + 225, y + 128, 98, GOLD, 'center');
+  text(ctx, 'FINAL SCORE', x + 225, y + 188, 16, '#cbb8ff', 'center');
+  circ(ctx, x + 462, y + 120, 56);
   ctx.fillStyle = '#7a2c0e'; ctx.fill();
   ctx.strokeStyle = GOLD; ctx.lineWidth = 5; ctx.stroke();
-  shadowText(ctx, state.grade || 'S', x + 478, y + 114, 62, '#fff', 'center');
-  text(ctx, 'GRADE', x + 478, y + 186, 15, '#cbb8ff', 'center');
-  pill(ctx, x + 598, y + 62, 196, 42, '#14532d', '#9dff57', 3);
-  text(ctx, '★ NEW BEST', x + 696, y + 84, 23, '#9dff57', 'center', SERIF, 800);
+  shadowText(ctx, state.grade || 'S', x + 462, y + 122, 64, '#fff', 'center');
+  text(ctx, 'GRADE', x + 462, y + 196, 15, '#cbb8ff', 'center');
+  pill(ctx, x + 556, y + 66, 204, 44, '#14532d', '#9dff57', 3);
+  text(ctx, '\u2605 NEW BEST', x + 658, y + 89, 24, '#9dff57', 'center', SERIF, 800);
   const accuracy = state.clicks ? Math.round(100 * (state.clicks - state.wrongClicks) / state.clicks) : 100;
   const stats = [
     [`${state.totalFound}/108`, 'DIFFERENCES'],
-    [`${state.categoryFound.phase || 0}/36`, 'PHASE-ONLY CAUGHT'],
+    [`${state.categoryFound.phase || 0}/36`, 'PHASE-ONLY'],
     [`${accuracy}%`, 'ACCURACY'],
     [fmtTime(state.totalTime), 'TOTAL TIME'],
     [`${state.hintsUsed}`, 'HINTS BOUGHT'],
     [`${state.wrongClicks}`, 'WRONG CLICKS'],
   ];
   stats.forEach(([v, label], i) => {
-    const sx = x + 612 + (i % 2) * 168;
-    const sy = y + 146 + Math.floor(i / 2) * 52;
-    shadowText(ctx, v, sx, sy, 31, CREAM, 'center');
-    text(ctx, label, sx, sy + 24, 13, '#cbb8ff', 'center');
+    const sx = x + 600 + (i % 2) * 128;
+    const sy = y + 152 + Math.floor(i / 2) * 54;
+    shadowText(ctx, v, sx, sy, 32, CREAM, 'center');
+    text(ctx, label, sx, sy + 25, 13, '#cbb8ff', 'center');
   });
   // Per-category ledger; the rows sum to the campaign total.
   const totals = { phase: 36, orbit: 18, color: 18, missing: 12, added: 12, swapped: 12 };
   CATEGORY_KEYS.forEach((key, i) => {
     const cat = CATEGORIES[key];
-    const ry = y + 296 + i * 34;
+    const ry = y + 322 + i * 36;
     const got = state.categoryFound[key] || 0;
-    rr(ctx, x + 42, ry - 4, w - 84, 32, 10);
+    rr(ctx, x + 42, ry - 4, w - 84, 34, 10);
     ctx.globalAlpha = 0.1; ctx.fillStyle = cat.color; ctx.fill(); ctx.globalAlpha = 1;
-    text(ctx, cat.label, x + 60, ry + 12, 18, cat.color, 'left');
-    rr(ctx, x + 210, ry, 430, 24, 12);
+    text(ctx, cat.label, x + 60, ry + 13, 18, cat.color, 'left');
+    rr(ctx, x + 196, ry, 380, 25, 12);
     ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
-    const barGrad = ctx.createLinearGradient(x + 210, ry, x + 640, ry + 24);
+    const barGrad = ctx.createLinearGradient(x + 196, ry, x + 576, ry + 25);
     barGrad.addColorStop(0, '#ffffff'); barGrad.addColorStop(0.18, cat.color);
     barGrad.addColorStop(1, cat.color);
-    rr(ctx, x + 210, ry, 430 * Math.min(1, got / totals[key]), 24, 12);
+    rr(ctx, x + 196, ry, 380 * Math.min(1, got / totals[key]), 25, 12);
     ctx.fillStyle = barGrad; ctx.fill();
     ctx.strokeStyle = 'rgba(10,6,20,0.45)'; ctx.lineWidth = 1.6; ctx.stroke();
-    text(ctx, `${got}/${totals[key]}`, x + 664, ry + 13, 19, CREAM, 'left');
-    text(ctx, `+${cat.base} each`, x + 742, ry + 13, 15, '#cbb8ff', 'left');
+    text(ctx, `${got}/${totals[key]}`, x + 592, ry + 14, 19, CREAM, 'left');
+    text(ctx, `+${cat.base} each`, x + 664, ry + 14, 15, '#cbb8ff', 'left');
   });
-  pill(ctx, x + w / 2 - 300, y + h - 58, 280, 42, '#7a2c0e', GOLD, 3);
-  text(ctx, 'R · STEAL IT BACK AGAIN', x + w / 2 - 160, y + h - 36, 18, '#fff', 'center');
-  pill(ctx, x + w / 2 + 20, y + h - 58, 280, 42, '#241436', '#9fe8ff', 2);
-  text(ctx, 'C · SCENE CODEX', x + w / 2 + 160, y + h - 36, 18, CREAM, 'center');
+  pill(ctx, x + w / 2 - 292, y + h - 62, 272, 44, '#7a2c0e', GOLD, 3);
+  text(ctx, 'R \u00b7 STEAL IT BACK AGAIN', x + w / 2 - 156, y + h - 39, 18, '#fff', 'center');
+  pill(ctx, x + w / 2 + 20, y + h - 62, 272, 44, '#241436', '#9fe8ff', 2);
+  text(ctx, 'C \u00b7 SCENE CODEX', x + w / 2 + 156, y + h - 39, 18, CREAM, 'center');
 }
-
 // A warm-grey wash pulls mean saturation into the 0.42-0.52 band without
 // flattening the art (applied to scenes, never to HUD text).
 function desatWash(ctx, x, y, w, h, alpha) {
