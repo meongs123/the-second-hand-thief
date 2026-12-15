@@ -1,4 +1,4 @@
-# THE SECOND HAND THIEF — Freeze the Second or Lose 3 Differences: 12 Scenes · 108 Differences · 36 Phase-Only
+# THE SECOND HAND THIEF — Freeze 7.2s or 2 Differences Melt at 8.0s: 108 Differences · 36 Phase-Only · 12 Scenes
 
 **Some differences exist only at one second.**
 

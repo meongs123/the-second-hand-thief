@@ -946,7 +946,7 @@ function paintGhost(ctx, obj, nx, ny, scene, phase, color = '#ffe9b0') {
   ctx.globalAlpha = base * 0.95;
   ctx.setLineDash([8, 6]);
   circ(ctx, 0, 0, size * 0.54);
-  ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.stroke();
+  ctx.strokeStyle = color; ctx.lineWidth = 3.8; ctx.stroke();
   ctx.globalAlpha = base * 0.45;
   ctx.setLineDash([3, 7]);
   circ(ctx, 0, 0, size * 0.42);
@@ -972,16 +972,25 @@ function paintTrail(ctx, state, diff, side) {
   }
   for (let i = 0; i < pts.length; i++) {
     ctx.globalAlpha = 0.16 + (i / pts.length) * 0.55;
-    circ(ctx, pts[i][0], pts[i][1], 2.4 + i * 0.75);
+    circ(ctx, pts[i][0], pts[i][1], 3.6 + i * 1.15);
     ctx.fillStyle = side === 'L' ? '#6ee7ff' : '#ff7ad9'; ctx.fill();
   }
   ctx.globalAlpha = 1;
   const [x1, y1] = pts[pts.length - 2]; const [x2, y2] = pts[pts.length - 1];
   const a = Math.atan2(y2 - y1, x2 - x1);
-  poly(ctx, [[x2 + Math.cos(a) * 20, y2 + Math.sin(a) * 20],
-    [x2 + Math.cos(a + 2.5) * 13, y2 + Math.sin(a + 2.5) * 13],
-    [x2 + Math.cos(a - 2.5) * 13, y2 + Math.sin(a - 2.5) * 13]]);
+  poly(ctx, [[x2 + Math.cos(a) * 27, y2 + Math.sin(a) * 27],
+    [x2 + Math.cos(a + 2.5) * 18, y2 + Math.sin(a + 2.5) * 18],
+    [x2 + Math.cos(a - 2.5) * 18, y2 + Math.sin(a - 2.5) * 18]]);
   fillStroke(ctx, side === 'L' ? '#6ee7ff' : '#ff7ad9', 0.14);
+  if (side === 'R' && diff.found) {
+    const label = 'ORBITS BACKWARD';
+    ctx.font = `800 14px ${SANS}`;
+    const w = ctx.measureText(label).width + 24;
+    const tx = Math.min(Math.max(x2 - w - 8, 6), pw - w - 6);
+    const ty = Math.min(Math.max(y2 + 54, 6), ph - 40);
+    pill(ctx, tx, ty, w, 28, 'rgba(22,15,36,0.94)', '#ff7ad9', 2);
+    text(ctx, label, tx + w / 2, ty + 15, 14, '#ff7ad9', 'center');
+  }
 }
 
 function renderPanel(state, side) {
@@ -1099,17 +1108,20 @@ function renderPanel(state, side) {
     if (!diff.found) continue;
     const p = diffAnchor(diff, phase, side);
     const x = p.x * pw; const y = p.y * ph;
-    circ(ctx, x, y, 38);
-    ctx.strokeStyle = INK; ctx.lineWidth = 11; ctx.stroke();
-    circ(ctx, x, y, 38);
-    ctx.strokeStyle = GOLD; ctx.lineWidth = 7; ctx.stroke();
-    circ(ctx, x + 27, y - 27, 14);
+    ctx.save();
+    ctx.shadowColor = GOLD; ctx.shadowBlur = 18;
+    circ(ctx, x, y, 45);
+    ctx.strokeStyle = INK; ctx.lineWidth = 14; ctx.stroke();
+    circ(ctx, x, y, 45);
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 10; ctx.stroke();
+    ctx.restore();
+    circ(ctx, x + 32, y - 32, 16);
     fillStroke(ctx, GOLD, 0.18);
     ctx.beginPath();
-    ctx.moveTo(x + 20, y - 27); ctx.lineTo(x + 25, y - 21); ctx.lineTo(x + 35, y - 34);
+    ctx.moveTo(x + 24, y - 32); ctx.lineTo(x + 30, y - 25); ctx.lineTo(x + 41, y - 40);
     ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.stroke();
     if (diff.category === 'phase') {
-      const label = `PHASE-ONLY · ${(diff.foundAtPhase ?? phase).toFixed(1)}s`;
+      const label = `PHASE-ONLY · MELTS ${((diff.window.start + diff.window.len) % 12).toFixed(1)}s`;
       ctx.font = `800 16px ${SANS}`;
       const w = ctx.measureText(label).width + 30;
       const tx = Math.min(Math.max(x - w / 2, 6), pw - w - 6);
@@ -1121,7 +1133,7 @@ function renderPanel(state, side) {
       line(ctx, tx + 17, ty + 16, tx + 22, ty + 18);
       ctx.stroke();
       text(ctx, label, tx + w / 2 + 8, ty + 17, 16, GOLD, 'center');
-      line(ctx, x, y - 38, x, ty + 32);
+      line(ctx, x, y - 45, x, ty + 32);
       ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5; ctx.stroke();
     }
   }
@@ -1182,7 +1194,10 @@ function drawStrip(ctx, state) {
   ctx.fillStyle = '#211a30'; ctx.fillRect(s.x, s.y, s.w, s.h);
   const found = foundCount(state);
   const left = state.scene.diffs.length - found;
-  shadowText(ctx, `${found}/${state.scene.diffs.length} FOUND · ${left} LEFT`, 18, s.y + 18, 24, GOLD, 'left');
+  const counterA = `${found}/${state.scene.diffs.length} FOUND · `;
+  shadowText(ctx, counterA, 18, s.y + 19, 30, GOLD, 'left');
+  ctx.font = `800 30px ${SANS}`;
+  shadowText(ctx, `${left} LEFT`, 18 + ctx.measureText(counterA).width, s.y + 19, 30, '#ff7a3c', 'left');
   text(ctx, '12 SCENES · 108 DIFFERENCES · 36 PHASE-ONLY · 6 MUTATIONS · 144 PHASE-STATES',
     652, s.y + 18, 16, '#9fe8ff', 'center');
   shadowText(ctx, `CAMPAIGN ${state.totalFound}/${TOTAL_DIFFS}`, 1262, s.y + 18, 20, '#9dff57', 'right');
@@ -1344,8 +1359,8 @@ function drawPlay(ctx, state) {
   const panels = { L: renderPanel(state, 'L'), R: renderPanel(state, 'R') };
   ctx.drawImage(panels.L, LAYOUT.panelL.x, LAYOUT.panelL.y, LAYOUT.panelL.w, LAYOUT.panelL.h);
   ctx.drawImage(panels.R, LAYOUT.panelR.x, LAYOUT.panelR.y, LAYOUT.panelR.w, LAYOUT.panelR.h);
-  desatWash(ctx, LAYOUT.panelL.x, LAYOUT.panelL.y, LAYOUT.panelL.w, LAYOUT.panelL.h, 0.42);
-  desatWash(ctx, LAYOUT.panelR.x, LAYOUT.panelR.y, LAYOUT.panelR.w, LAYOUT.panelR.h, 0.42);
+  desatWash(ctx, LAYOUT.panelL.x, LAYOUT.panelL.y, LAYOUT.panelL.w, LAYOUT.panelL.h, 0.14);
+  desatWash(ctx, LAYOUT.panelR.x, LAYOUT.panelR.y, LAYOUT.panelR.w, LAYOUT.panelR.h, 0.14);
   panelFrame(ctx, LAYOUT.panelL, `${state.sceneIndex + 1}/12 ${state.scene.def.short} · THEN ${state.phase.toFixed(1)}s`, '#6ee7ff');
   panelFrame(ctx, LAYOUT.panelR, `NOW · THE THIEF'S EDIT`, '#ff7ad9');
   if (state.headline) {
@@ -1355,24 +1370,19 @@ function drawPlay(ctx, state) {
     shadowText(ctx, state.headline, W / 2, 113, 23, GOLD, 'center');
   }
   drawLoupe(ctx, state, panels);
+  // Absent phase ghosts get one timed label on the right picture: when it exists.
   for (const diff of state.scene.diffs) {
-    if (!diff.found || diff.category !== 'phase') continue;
-    for (const rect of [LAYOUT.panelL, LAYOUT.panelR]) {
-      const p = diffAnchor(diff, state.phase, rect === LAYOUT.panelL ? 'L' : 'R');
-      const x = rect.x + p.x * rect.w; const y = rect.y + p.y * rect.h;
-      const label = `PHASE-ONLY · ${(diff.foundAtPhase ?? state.phase).toFixed(1)}s`;
-      ctx.font = `800 16px ${SANS}`;
-      const w = ctx.measureText(label).width + 30;
-      const tx = Math.min(Math.max(x - w / 2, rect.x + 6), rect.x + rect.w - w - 6);
-      const ty = y - 84 < rect.y + 6 ? y + 48 : y - 84;
-      pill(ctx, tx, ty, w, 32, 'rgba(22,15,36,0.94)');
-      circ(ctx, tx + 17, ty + 16, 8);
-      ctx.strokeStyle = GOLD; ctx.lineWidth = 2.4; ctx.stroke();
-      line(ctx, tx + 17, ty + 16, tx + 17, ty + 10);
-      line(ctx, tx + 17, ty + 16, tx + 22, ty + 18);
-      ctx.stroke();
-      text(ctx, label, tx + w / 2 + 8, ty + 17, 16, GOLD, 'center');
-    }
+    if (diff.category !== 'phase' || diff.found || phaseActive(diff, state.phase)) continue;
+    const p = diffAnchor(diff, state.phase, 'R');
+    const x = LAYOUT.panelR.x + p.x * LAYOUT.panelR.w;
+    const y = LAYOUT.panelR.y + p.y * LAYOUT.panelR.h;
+    const label = `EXISTS AT ${diff.window.start.toFixed(1)}s`;
+    ctx.font = `800 15px ${SANS}`;
+    const w = ctx.measureText(label).width + 26;
+    const tx = Math.min(Math.max(x - w / 2, LAYOUT.panelR.x + 6), LAYOUT.panelR.x + LAYOUT.panelR.w - w - 6);
+    const ty = y + 52 > LAYOUT.panelR.y + LAYOUT.panelR.h - 40 ? y - 86 : y + 52;
+    pill(ctx, tx, ty, w, 30, 'rgba(22,15,36,0.94)', '#ffe9b0', 2);
+    text(ctx, label, tx + w / 2, ty + 16, 15, '#ffe9b0', 'center');
   }
   drawScrubber(ctx, state);
   drawButtons(ctx, state);
@@ -1469,7 +1479,21 @@ function drawSceneThumb(ctx, sceneIndex, x, y, w, h, phase) {
 }
 
 function drawCodex(ctx, state) {
-  ctx.fillStyle = '#1b1626'; ctx.fillRect(0, 90, W, H - 90);
+  const bgGrad = ctx.createLinearGradient(0, 90, W, H);
+  bgGrad.addColorStop(0, '#241b38'); bgGrad.addColorStop(0.5, '#1b1626'); bgGrad.addColorStop(1, '#2a1e3e');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 90, W, H - 90);
+  for (let row = 0; row < 17; row++) {
+    for (let col = -1; col < 26; col++) {
+      const cx = col * 52 + (row % 2 ? 26 : 0) + 26;
+      const cy = 90 + row * 38 + 19;
+      poly(ctx, [[cx, cy - 15], [cx + 22, cy], [cx, cy + 15], [cx - 22, cy]]);
+      ctx.fillStyle = hsl([42, 190, 330, 150, 265, 16][(row + col + 12) % 6], 72, 60, 0.09);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,246,224,0.05)'; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+  }
+  speckle(ctx, rngFrom(31337), 0, 90, W, H - 90, 2600,
+    ['#ffffff', '#cbb8ff', '#6ee7ff', '#ffd34d', '#ff7ad9'], 2.0, 0.26);
   const clearedCount = state.cleared.filter(Boolean).length;
   shadowText(ctx, `108 DIFFERENCES · 36 EXIST ONLY AT ONE SECOND`, 24, 122, 34, GOLD, 'left');
   text(ctx, `${clearedCount}/12 SCENES CLEARED · CAMPAIGN ${state.totalFound}/108 · CLICK A SCENE TO ENTER · C BACK`,
@@ -1600,15 +1624,15 @@ function drawAudit(ctx, state) {
   }
   ctx.globalAlpha = 1;
   text(ctx, 'CAMPAIGN AUDIT — THE THIEF, ACCOUNTED FOR', x + w / 2, y + 36, 20, '#cbb8ff', 'center');
-  shadowText(ctx, fmtScore(state.score), x + 268, y + 118, 92, GOLD, 'center');
-  text(ctx, 'FINAL SCORE', x + 268, y + 172, 16, '#cbb8ff', 'center');
-  circ(ctx, x + 500, y + 112, 62);
+  shadowText(ctx, fmtScore(state.score), x + 252, y + 118, 82, GOLD, 'center');
+  text(ctx, 'FINAL SCORE', x + 252, y + 172, 16, '#cbb8ff', 'center');
+  circ(ctx, x + 478, y + 112, 54);
   ctx.fillStyle = '#7a2c0e'; ctx.fill();
   ctx.strokeStyle = GOLD; ctx.lineWidth = 5; ctx.stroke();
-  shadowText(ctx, state.grade || 'S', x + 500, y + 114, 72, '#fff', 'center');
-  text(ctx, 'GRADE', x + 500, y + 192, 15, '#cbb8ff', 'center');
-  pill(ctx, x + 610, y + 66, 210, 44, '#14532d', '#9dff57', 3);
-  text(ctx, '★ NEW BEST', x + 715, y + 89, 24, '#9dff57', 'center', SERIF, 800);
+  shadowText(ctx, state.grade || 'S', x + 478, y + 114, 62, '#fff', 'center');
+  text(ctx, 'GRADE', x + 478, y + 186, 15, '#cbb8ff', 'center');
+  pill(ctx, x + 598, y + 62, 196, 42, '#14532d', '#9dff57', 3);
+  text(ctx, '★ NEW BEST', x + 696, y + 84, 23, '#9dff57', 'center', SERIF, 800);
   const accuracy = state.clicks ? Math.round(100 * (state.clicks - state.wrongClicks) / state.clicks) : 100;
   const stats = [
     [`${state.totalFound}/108`, 'DIFFERENCES'],
@@ -1619,7 +1643,7 @@ function drawAudit(ctx, state) {
     [`${state.wrongClicks}`, 'WRONG CLICKS'],
   ];
   stats.forEach(([v, label], i) => {
-    const sx = x + 598 + (i % 2) * 178;
+    const sx = x + 612 + (i % 2) * 168;
     const sy = y + 146 + Math.floor(i / 2) * 52;
     shadowText(ctx, v, sx, sy, 31, CREAM, 'center');
     text(ctx, label, sx, sy + 24, 13, '#cbb8ff', 'center');
