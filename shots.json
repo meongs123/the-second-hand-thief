@@ -1,0 +1,6 @@
+[
+  { "name": "1-decision.jpg", "query": "?shot=1&seed=20" },
+  { "name": "2-consequence.jpg", "query": "?shot=2&seed=20" },
+  { "name": "3-scale.jpg", "query": "?shot=3&seed=20" },
+  { "name": "4-payoff.jpg", "query": "?shot=4&seed=20" }
+]
